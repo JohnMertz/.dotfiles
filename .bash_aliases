@@ -13,7 +13,6 @@ if [ -x /usr/bin/dircolors ]; then
 fi
 
 # Vim stuff
-alias vim="~/scripts/vim"
 alias :q="exit" # Sometimes I'm dumb and try to exit a terminal as if it is vim
 alias :wq="exit"
 alias q="exit"

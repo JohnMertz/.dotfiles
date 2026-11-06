@@ -1,0 +1,296 @@
+" Bootstrap vim-plug outside this Git repo.
+let s:data = empty($XDG_DATA_HOME) ? expand('~/.local/share') : $XDG_DATA_HOME
+let s:plugfile = s:data . '/vim/autoload/plug.vim'
+
+" Set host icon for distrobox, host or ssh
+if filereadable('/run/.containerenv')
+  let s:host = '📦'
+elseif empty($SSH_CLIENT)
+  let s:host = '🖥️'
+else
+  let s:host = '🖧 '
+endif
+
+if empty(glob(s:plugfile))
+  call mkdir(fnamemodify(s:plugfile, ':h'), 'p')
+  if executable('curl')
+    call system('curl -fLo ' . shellescape(s:plugfile)
+          \ . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
+  endif
+endif
+
+if filereadable(s:plugfile)
+  execute 'source' fnameescape(s:plugfile)
+  call plug#begin(s:data . '/vim/plugged')
+
+  " Core behavior / requested features
+  Plug 'airblade/vim-gitgutter'
+  Plug 'ap/vim-css-color'
+  Plug 'christoomey/vim-sort-motion'
+  Plug 'NoahTheDuke/vim-just'
+  Plug 'tpope/vim-surround'
+  Plug 'tpope/vim-fugitive'
+  Plug 'vim-scripts/ReplaceWithRegister'
+
+  " Markdown syntax and related filetype support
+  Plug 'tpope/vim-markdown'
+
+  call plug#end()
+
+  " First-run install. Subsequent updates are manual: :PlugUpdate
+  if empty(glob(s:data . '/vim/plugged/vim-surround'))
+    autocmd VimEnter * if exists(':PlugInstall') | silent! PlugInstall --sync | endif
+  endif
+endif
+
+" # General
+set nocompatible " Vim only, no vi compatibility
+set sessionoptions-=optons " stop sessions from messing with 'runtimepath'
+set updatetime=100 " Faster refreshing of GitGutter and swap file
+
+" # System integration
+set clipboard=unnamedplus
+
+" # UI
+set background=dark " Default terminal/editor colors
+" TabLine
+set showtabline=1 " Custom tabline
+set tabline=%!MyTabLine() " Don't show tabline if only one buffer is open
+highlight TabLine     cterm=reverse ctermbg=white ctermfg=8
+highlight TabLineSel  cterm=reverse,underline ctermfg=8 gui=reverse
+highlight TabLineFill cterm=reverse,bold ctermfg=8 gui=reverse
+" StatusLine
+set laststatus=2
+if filereadable('/run/.containerenv')
+  set statusline+=📦
+else
+  if empty($SSH_CLIENT)
+    set statusline+=🖥️
+  else
+    set statusline+=🖧
+  endif
+endif
+set statusline+=%{%FullGit()%}
+set statusline+=\ %t%m
+set statusline+=%=
+set statusline+=%#SepMainRows#%*%#Rows#%c/%{strchars(getline('.'))}%*%#SepRowsCols#%*%#Cols#%l/%L%*%#SepColsPerc#%*%#Perc#%p%%%*
+highlight StatusLine  cterm=reverse,bold ctermbg=white ctermfg=8
+highlight SepMainRows  cterm=reverse ctermbg=blue ctermfg=8
+highlight Rows  ctermbg=blue ctermfg=white
+highlight SepRowsCols  ctermbg=blue ctermfg=magenta
+highlight Cols  ctermbg=magenta ctermfg=white
+highlight SepColsPerc  ctermbg=magenta ctermfg=cyan
+highlight Perc  ctermbg=cyan ctermfg=white
+"
+" Git Gutter
+set signcolumn=yes
+highlight SignColumn ctermbg=NONE guibg=NONE
+highlight GitGutterAdd          ctermfg=white ctermbg=green
+highlight GitGutterChange       ctermfg=white ctermbg=yellow
+highlight GitGutterDelete       ctermfg=white ctermbg=red
+highlight GitGutterChangeDelete ctermfg=white ctermbg=magenta
+highlight GitBranchName         ctermfg=white ctermbg=green
+highlight GitBranchMain         ctermfg=white ctermbg=red
+
+" # UX
+set number " absolute number on current line
+set relativenumber " relative number elsewhere
+set numberwidth=4 " set fixed width so that `number` will be right-alined
+set scrolloff=10 " Center cursor, unless near edge
+set incsearch " Search as you type
+set history=1000 " Remember a lot of actions
+set colorcolumn=101 " Highlight 101st column to avoid long lines
+highlight ColorColumn ctermbg=red ctermfg=white
+
+" # Syntax
+syntax on
+filetype plugin indent on
+set hidden
+set encoding=utf-8
+set autoread
+nnoremap guq :%s/\v[“”]/"/g<cr> " Don't use smart quotes
+
+" # Indentation
+set expandtab " Turn tabs into spaces
+set tabstop=2 " Tabs should be two spaces wide
+set softtabstop=2
+set shiftwidth=2
+set smartindent " Automatically indent
+
+" Highlight trailing whitespace
+set list
+set listchars=trail:·,tab:»·
+highlight ExtraWhitespace ctermbg=red guibg=red
+match ExtraWhitespace /\s\+$/
+
+" Persistent undo. This preserves undo history, not unsaved buffer contents.
+set undofile
+let s:state = empty($XDG_STATE_HOME) ? expand('~/.local/state') : $XDG_STATE_HOME
+call mkdir(s:state . '/vim/undo', 'p')
+execute 'set undodir=' . fnameescape(s:state . '/vim/undo')
+
+" Remember a large buffer list and substantial register contents.
+" This remembers filenames, marks, and registers—not the text of modified buffers.
+set viminfo='1000,<100000,s1000000,%1000
+
+" # Shortcuts
+
+" Comma as <leader>
+let mapleader = ","
+
+" Git: Open Fugitive's repository summary
+nnoremap <leader>gs :Git<CR>
+" Git: Diff the current file against the index
+nnoremap <leader>gd :Gdiffsplit<CR>
+" Git: Interactively stage parts of the current file
+nnoremap <leader>gp :Git add -p -- %<CR>
+" Git: Commit whatever is staged
+nnoremap <leader>gc :Git commit<CR>
+" Git: Stage the whole current file, then commit staged changes
+nnoremap <leader>gC :Gwrite<CR>:Git commit<CR>
+
+" Functions
+
+" Format my tabs
+function! MyTabLine() abort
+  let l:out = ''
+  let l:current = bufnr('%')
+
+  for l:buf in range(1, bufnr('$'))
+    if buflisted(l:buf)
+      let l:name = bufname(l:buf)
+      if empty(l:name)
+        let l:name = '[No Name]'
+      else
+        let l:name = fnamemodify(l:name, ':p')
+        let l:parts = split(l:name, '[/\\]')
+
+        " Show just the containing directory and filename.
+        " Prefix ../ when earlier path components were omitted.
+        if len(l:parts) > 2
+          let l:name = '…/' . join(l:parts[-2:], '/')
+        else
+          let l:name = join(l:parts, '/')
+        endif
+
+        " Keep the rightmost 40 characters when the full path is longer.
+        if strchars(l:name) > 40
+          let l:name = '<' . strcharpart(l:name, strchars(l:name) - 39)
+        endif
+      endif
+
+      let l:out .= (l:buf == l:current ? '%#TabLineSel# ' : '%#TabLine# ')
+      let l:out .= '%' . l:buf . 'T' . l:buf . l:name
+      "let l:out .= '%' . l:buf . 'T' . l:buf . ':' . l:name . ' '
+    endif
+  endfor
+
+  return l:out . '%#TabLineFill#%T'
+endfunction
+
+" Cleanup before save and return to where I was
+function! CleanBeforeSave() abort
+  let l:view = winsaveview()
+
+  silent! %s/\s\+$//e
+  silent! %s/\t\+/\=repeat(' ', strlen(submatch(0)) * &tabstop)/ge
+autocmd BufWritePre * %s/\t\+/\=repeat(' ', strlen(submatch(0)) * &tabstop)/ge
+autocmd BufWritePre * %s/\s\+$//e
+
+  call winrestview(l:view)
+endfunction
+
+function! UpdateBufferTabline() abort
+  let l:count = len(filter(getbufinfo(), 'v:val.listed'))
+  let &showtabline = l:count > 1 ? 2 : 0
+  redrawtabline
+endfunction
+
+function! FullGit() abort
+  if exists('*FugitiveHead') && exists('*GitGutterGetHunkSummary')
+    let l:parts = []
+    let [l:added, l:modified, l:removed] = GitGutterGetHunkSummary()
+    let l:last = ''
+    if FugitiveHead() ==# 'main'
+      call add(l:parts, '%#GitSepMain#%*')
+      call add(l:parts, '%#GitMain#⎇ main%*')
+      let l:last = 'main'
+    elseif !empty(FugitiveHead())
+      call add(l:parts, '%#GitSepName#%*')
+      call add(l:parts, '%#GitName#⎇ '.FugitiveHead().'%*')
+      let l:last = 'name'
+    endif
+    if l:modified
+      if l:last == 'main'
+        call add(l:parts, '%#GitSepMainChanges#%*')
+      elseif l:last == 'name'
+        call add(l:parts, '%#GitSepNameChanges#%*')
+      endif
+      call add(l:parts, '%#GitChanges#~'.l:modified.'%*')
+      let l:last = 'changes'
+    endif
+    if l:added
+      if l:last == 'main'
+        call add(l:parts, '%#GitSepMainAdditions#%*')
+      elseif l:last == 'name'
+        call add(l:parts, '%#GitSepNameAdditions#%*')
+      else
+        call add(l:parts, '%#GitSepChangesAdditions#%*')
+      endif
+      call add(l:parts, '%#GitAdditions#+'.l:added.'%*')
+      let l:last = 'additions'
+    endif
+    if l:removed
+      if l:last == 'main'
+        call add(l:parts, '%#GitSepMainDeletions#%*')
+      elseif l:last == 'name'
+        call add(l:parts, '%#GitSepNameDeletions#%*')
+      elseif l:last == 'changes'
+        call add(l:parts, '%#GitSepChangesDeletions#%*')
+      else
+        call add(l:parts, '%#GitSepAdditionsDeletions#%*')
+      endif
+      call add(l:parts, '%#GitDeletions#-'.l:removed.'%*')
+      let l:last = 'deletions'
+    endif
+    if l:last == 'main'
+      call add(l:parts, '%#GitSepMainEnd#%*')
+    elseif l:last == 'name'
+      call add(l:parts, '%#GitSepNameEnd#%*')
+    elseif l:last == 'changes'
+      call add(l:parts, '%#GitSepChangesEnd#%*')
+    elseif l:last == 'additions'
+      call add(l:parts, '%#GitSepAdditionsEnd#%*')
+    else
+      call add(l:parts, '%#GitSepDeletionsEnd#%*')
+    endif
+  else
+    return ''
+  endif
+  highlight GitSepMain ctermfg=8  ctermbg=red
+  highlight GitMain ctermfg=white  ctermbg=red
+  highlight GitSepName ctermfg=8  ctermbg=white
+  highlight GitName ctermfg=8  ctermbg=white
+  highlight GitSepMainChanges ctermfg=red  ctermbg=yellow
+  highlight GitSepNameChanges ctermfg=white  ctermbg=yellow
+  highlight GitChanges ctermfg=white  ctermbg=yellow
+  highlight GitSepMainAdditions ctermfg=red  ctermbg=green
+  highlight GitSepNameAdditions ctermfg=white  ctermbg=green
+  highlight GitSepChangesAdditions ctermfg=yellow  ctermbg=green
+  highlight GitAdditions ctermfg=white ctermbg=green
+  highlight GitSepMainDeletions ctermfg=red  ctermbg=red
+  highlight GitSepNameDeletions ctermfg=white  ctermbg=red
+  highlight GitSepChangesDeletions ctermfg=yellow  ctermbg=red
+  highlight GitSepAdditionsDeletions ctermfg=green  ctermbg=red
+  highlight GitDeletions ctermfg=white ctermbg=red
+  highlight GitSepMainEnd cterm=reverse ctermfg=8  ctermbg=red
+  highlight GitSepNameEnd cterm=reverse ctermfg=8  ctermbg=white
+  highlight GitSepChangesEnd cterm=reverse ctermfg=8  ctermbg=yellow
+  highlight GitSepAdditionsEnd cterm=reverse ctermfg=8 ctermbg=green
+  highlight GitSepDeletionsEnd cterm=reverse ctermfg=8 ctermbg=red
+  return join(l:parts, '')
+endfunction
+
+" Post-config actions
+autocmd BufWritePre * call CleanBeforeSave()
+autocmd BufEnter,BufDelete,BufAdd * call timer_start(0, {-> UpdateBufferTabline()})

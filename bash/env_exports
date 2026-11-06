@@ -18,7 +18,7 @@ export DCONF=".config/dconf/user"
 export GSK_RENDERER="gl"
 
 # Setup editor
-export EDITOR="nvim"
+export EDITOR="vim"
 
 # Android configs
 export JDK_HOME=/etc/java
