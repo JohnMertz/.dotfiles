@@ -1,7 +1,7 @@
 general.import = ["/var/home/jpm/.dotfiles/.config/alacritty/alacritty.toml", "/var/home/jpm/.dotfiles/.config/alacritty/fedora.toml"]
 
 [env]
-TERM_TITLE = "Alacritty (Fedora Ephemeral)"
+TERM_TITLE = "Fedora Ephemeral"
 
 [terminal.shell]
 args = ["ephemeral", "-i", "fedora:39"]

@@ -25,7 +25,7 @@ background = "#171421"
 foreground = "#D0CFCC"
 
 [env]
-TERM_TITLE = "Alacritty (Archlinux)"
+TERM_TITLE = "Archlinux"
 
 [font]
 size = 10.0
