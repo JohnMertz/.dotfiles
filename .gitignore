@@ -17,4 +17,5 @@
 .config/nvim/config.ld
 .config/nvim/packer_snapshot
 .config/nvim/.luacheckrc
+.local/share/icons/Hackneyed
 systemd/default.target.wants

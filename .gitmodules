@@ -1,0 +1,3 @@
+[submodule ".local/share/icons/Gruvbox"]
+  path = .local/share/icons/Gruvbox
+  url = https://github.com/SylEleuth/gruvbox-plus-icon-pack.git
