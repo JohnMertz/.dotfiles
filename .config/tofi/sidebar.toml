@@ -2,7 +2,7 @@
 drun-launch = true
 terminal = "alacritty --config-file /var/home/.dotfiles/.config/alacritty/host.toml -e"
 #physical-keybindings = false
-fuzzy-match = true
+matching-algorithm = "normal"
 history = false
 ascii-input = true
 
@@ -15,7 +15,8 @@ height = 100%
 selection-background-padding=0,5
 
 # Spacing
-margin-left = 74
+#margin-left = 74
+margin-left = 0
 padding-top = 2
 padding-right = 0
 padding-left = 7

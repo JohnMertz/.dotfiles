@@ -1,0 +1,37 @@
+# Functions
+drun-launch = true
+terminal = "alacritty --config-file /var/home/.dotfiles/.config/alacritty/host.toml -e"
+#physical-keybindings = false
+matching-algorithm = "normal"
+history = false
+ascii-input = true
+
+
+# Box
+width = 50%
+height = 50%
+corner-radius = 20
+
+selection-background-padding=0,5
+
+# Spacing
+scale = false
+border-width = 0
+outline-width = 1
+placeholder-background-padding=5,0
+input-background-padding=5,0
+
+# Text
+font-size = 15
+font = "Hack Nerd Font"
+
+selection-background-corner-radius = 10
+
+# Color
+text-color=53534a
+background-color=f3f3ea
+selection-background=d3d3ca
+selection-color=13130a
+selection-match-color=13130a
+placeholder-color=73736a
+outline-color=13130a
