@@ -26,9 +26,9 @@ placeholder-background-padding=5,0
 input-background-padding=5,0
 
 # Text
-font-size = 13
-font = "Anonymice Nerd Font"
-font = "Anonymice Nerd Font Mono"
+font-size = 10
+font = "Hack Nerd Font"
+font = "Hack Nerd Font Mono"
 
 # Color
 text-color=33332a

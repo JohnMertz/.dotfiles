@@ -39,7 +39,7 @@ default_floating_border pixel 2
 default_border pixel 2
 
 # Font only visible in tabbed mode. Also inheritted by bar.
-font pango:Anonymice Nerd Font Bold 11
+font Hack Bold 11
 
 # Start Waybar with IPC functionality (requires waybar>=0.9.9, wlroots>=0.15)
 bar bar-1 {
