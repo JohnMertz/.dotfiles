@@ -1,0 +1,15 @@
+{
+  "ipc": true,
+  "height": 32,
+  "modes": {
+    "dock": {
+      "passthrough": false,
+      "visible": true,
+      "layer": "top",
+      "exclusive": true,
+      "gtk-layer-shell": true
+    }
+  },
+  "reload_style_on_change": true,
+  "mode": "dock",
+}

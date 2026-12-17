@@ -1,0 +1,13 @@
+{
+  "include": [
+    "pillbar-eink/shared-modules.json",
+    "pillbar-eink/extra-modules.json"
+  ],
+  "modules-left": ["group/workspaces-wrapper"],
+  "modules-center": ["sway/window"],
+  "modules-right": ["group/tray-wrapper"],
+  "group/tray-wrapper": {
+    "orientation": "horizontal",
+    "modules": ["group/audio", "group/hardware", "group/tools", "group/static"]
+  }
+}

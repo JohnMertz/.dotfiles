@@ -1,0 +1,22 @@
+[{
+  "name": "mainbar",
+  "output": [ "!DASUNG", "*" ],
+  "id": "bar-1",
+  "include": [
+    "pillbar-eink/defaults.json",
+    "pillbar-eink/default-modules.json"
+  ],
+  "position": "bottom",
+},{
+  "name": "einkbar",
+  "output": [ "DASUNG" ],
+  "id": "bar-1",
+  "include": [
+    "pillbar-eink/defaults.json",
+    "pillbar-eink/eink-modules.json"
+  ],
+  "position": "top",
+  "modules-left": ["group/workspaces-wrapper"],
+  "modules-center": ["sway/window"],
+  "modules-right": ["custom/clock", "custom/weather"],
+}]

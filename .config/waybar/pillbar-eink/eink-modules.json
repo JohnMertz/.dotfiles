@@ -1,0 +1,12 @@
+{
+  "include": [
+    "pillbar-eink/shared-modules.json"
+  ],
+  "modules-left": ["group/workspaces-wrapper"],
+  "modules-center": ["sway/window"],
+  "modules-right": ["group/tray-wrapper"],
+  "group/tray-wrapper": {
+    "orientation": "horizontal",
+    "modules": ["custom/idle_mode", "custom/pomodoro", "custom/clock", "custom/weather", "custom/nc"]
+  }
+}

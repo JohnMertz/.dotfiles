@@ -1,0 +1,259 @@
+@import "softwarm/softwarm.css";
+
+/* Global */
+
+* {
+  font-family: "Hack Nerd Font", "Font Awesome 6 Brands", "Font Awesome 6 Free", Monospace;
+  font-size: 12px;
+  color: @fg;
+}
+
+window#waybar {
+  background-color: rgba(243, 243, 234, 0.85);
+  border-right: 2px solid @bright_fg;
+}
+
+/* Mode and worspaces */
+
+#workspaces-wrapper {
+  background: @bright_white;
+  border: solid 1px @grey0;
+  border-left: 0px;
+  border-radius: 0px 16px 16px 0px;
+}
+
+#workspaces button {
+  border: none;
+  transition: none;
+  margin: 0px 0px;
+  padding: 0px 10px 0px 6px;
+}
+
+#mode,
+#workspaces button.focused,
+#workspaces button:hover,
+#workspaces button.urgent {
+  border-radius: 16px;
+  border: none;
+  transition: none;
+}
+
+#mode {
+  background: @red;
+  margin: 0px 0px;
+  padding: 0px 2px 0px 9px;
+  font-size: 18px;
+  color: @bright_white;
+}
+
+#workspaces button.focused {
+  background: @bright_green;
+  padding-top: 0px;
+  margin: 0px;
+}
+#workspaces button:hover {
+  background: @white;
+}
+#workspaces button.urgent {
+  background: @bright_red;
+}
+
+/* Window title and tooltips */
+
+tooltip label,
+#window {
+  text-shadow: -1px -1px @bright_bg, -1px 1px @bright_bg, 1px -1px @bright_bg, 1px 1px @bright_bg;
+  color: @grey0;
+  font-weight: bold;
+  background-color: @bright_white;
+  padding: 0px 5px;
+  margin: 0px;
+  border: solid 1px @grey0;
+  border-radius: 16px;
+}
+
+tooltip {
+  background: none;
+  background-image: none;
+  padding: 0px;
+}
+
+tooltip box {
+  border: none;
+  margin: -8px;
+  padding: 0px;
+}
+
+tooltip label {
+  text-shadow: none;
+  margin: 0px;
+  padding: 7px 5px;
+}
+
+window#waybar.empty #window {
+  background: none;
+  border: none;
+}
+window#waybar.empty {
+  background: none;
+}
+
+/* Tray Wrapper */
+
+#tray-wrapper {
+  padding: 0px;
+  margin: 0px;
+  border-right: 0px;
+  border-radius: 16px 0px 0px 16px;
+  border: solid 1px @grey0;
+  background-color: @bright_white;
+}
+
+/* Tray blocks */
+
+#audio,
+#hardware,
+#tools {
+  margin: 0px;
+  padding: 0px;
+  border-radius: 16px;
+}
+
+#audio:hover,
+#hardware:hover,
+#tools:hover {
+  background: @white;
+}
+
+#clock-wrapper {
+  background: @grey5;
+  font-weight: bold;
+}
+
+#custom-clock {
+  margin-right: -4px;
+}
+
+/* General tray modules */
+
+#pulseaudio,
+#mpris,
+#custom-disk,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#tray,
+#clock-wrapper box,
+#custom-nc {
+  color: @grey0;
+  margin: 0px;
+  border-radius: 16px;
+  padding: 0px 4px;
+}
+
+#hardware box,
+#tools box,
+#clock-wrapper {
+  margin: 0px;
+  border-radius: 16px;
+}
+
+/* Custom modules weirly don't have :hover properties, so we need to address them with `parent box` */
+#pulseaudio:hover,
+#mpris:hover,
+#hardware box:hover,
+#tools box:hover,
+#clock-wrapper box:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#backlight:hover,
+#custom-nc:hover {
+  background-color: @bright_white;
+}
+
+/* Tweaks for individual modules to normalize spacing or set highlights */
+
+#custom-pomodoro,
+#custom-keyboard {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+#custom-pomodoro {
+  border-radius: 16px;
+  font-weight: bold;
+}
+
+#custom-pomodoro.pomodoro-running {
+  background: @bright_green;
+}
+
+#custom-pomodoro.pomodoro-paused {
+  background: @bright_red;
+}
+
+#custom-pomodoro.pomodoro-done {
+  background: @bright_yellow;
+}
+
+#custom-idle_mode {
+  padding-left: 8px;
+  padding-right: 13px;
+}
+
+#custom-idle_mode.sleep {
+}
+
+#custom-idle_mode.hibernate,
+#custom-idle_mode.fade {
+  padding-left: 9px;
+  padding-right: 12px;
+}
+
+#custom-idle_mode.dim,
+#custom-idle_mode.lock {
+  font-size: 16px;
+  padding-left: 9px;
+  padding-right: 9px;
+  margin-bottom: -2px;
+}
+
+#custom-idle_mode.none {
+  color: #ff2a23;
+}
+
+#custom-pkg,
+#custom-wallpaper {
+  font-size: 16px;
+  margin-bottom: -4px;
+  padding-left: 7px;
+  padding-right: 6px;
+}
+
+#tray {
+  margin-right: -2px;
+  margin-left: -2px;
+}
+
+/* Notification center */
+
+#custom-nc {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+#custom-nc.dnd-none,
+#custom-nc.dnd-notification {
+  padding-left: 7px;
+  padding-right: 9px;
+  background: @bright_red;
+}
+
+#custom-nc.cc-open,
+#custom-nc.cc-open.dnd-none,
+#custom-nc.cc-open.dnd-notification {
+  background: @bright_green;
+}
