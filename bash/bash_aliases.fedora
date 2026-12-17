@@ -2,3 +2,5 @@ alias upgrade="sudo dnf upgrade -y"
 alias apt="dnf"
 alias apt-get="dnf"
 alias apt-cache="dnf"
+# Simplified test for Exercism's PHP lessons
+alias phpt="phpunit --do-not-cache-result *Test.php"
