@@ -6,9 +6,9 @@
 # Outputs
 ################################################################################
 
-output eDP-1 enable mode 2560x1600@60.001Hz scale 1.5
-output DP-5  enable mode 3840x2160@60.000Hz scale 1 pos 0 0
-output DP-6 enable mode 3200x1800@40.064Hz scale 2 transform 90 pos 3840 0
+output eDP-1 enable mode 2560x1600@60.001Hz scale 1.5 pos 0 900 color_profile icc ~/.config/sway/eink.icc
+#output DP-5  enable mode 3840x2160@60.000Hz scale 1 pos 0 0
+output DP-6 enable mode 3200x1800@40.064Hz scale 2 pos 53 0
 
 ################################################################################
 # Keyboard
@@ -48,7 +48,9 @@ bindswitch --reload tablet:off exec ${HOME}/scripts/thinkpad/tablet_mode.sh off 
 ################################################################################
 
 # Restore display configuration on reload
-bindswitch --reload lid:on /home/jpm/scripts/sway/displays.pl detached
+bindswitch --reload lid:off swaymsg output eDP-1 disable
+bindswitch --reload lid:on swaymsg output eDP-1 enable
+#bindswitch --reload lid:on /home/jpm/scripts/sway/displays.pl detached
 
 ################################################################################
 # Device-Specific Autostart

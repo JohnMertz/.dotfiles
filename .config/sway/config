@@ -8,7 +8,7 @@
 input * middle_emulation enable
 
 # Hide cursor after 5 seconds
-seat seat0 hide_cursor 5000
+seat * hide_cursor 5000
 
 # Move cursor to center of container when switching
 mouse_warping container
@@ -30,13 +30,13 @@ input * repeat_rate 30
 seat * xcursor_theme Hackneyed 36
 
 # modest gaps
-gaps inner 5
+gaps inner 0
 gaps outer 0
 
 # Minimize borders from all windows
-hide_edge_borders none
-default_floating_border pixel 2
-default_border pixel 2
+hide_edge_borders both
+default_floating_border pixel 1
+default_border pixel 1
 
 # Font only visible in tabbed mode. Also inheritted by bar.
 font Hack Bold 11
@@ -55,15 +55,11 @@ include $HOME/.dotfiles/.config/sway/colorscheme
 client.background       $bg
 
 # Property Name         Border         Background    Text          Hilight       Child Border
-client.focused          $green         $green        $bright_default    $dim_green  $dim_green
-client.focused_inactive $bright_green  $bright_green $default $green $green
-client.unfocused        $bright_fg     $bright_bg    $fg           $fg           $grey7
-client.urgent           $bright_red    $grey2        $bright_red   $bright_red   $fg
+client.focused          $grey0         $bright_green        $grey0        $dim_green    $dim_green
+client.focused_inactive $grey2         $bright_green $grey2        $green        $green
+client.unfocused        $grey4         $bright_bg    $fg           $fg           $grey5
+client.urgent           $grey6         $red          $grey0        $bright_red   $fg
 client.placeholder      $bright_yellow $grey7        $blue         $blue         $fg
-# Feature request (https://github.com/swaywm/sway/pull/7208)
-#client.sticky           $rylw   $rylw   $rylw   $rylw   $rylw
-#client.sticky_inactive  $rmgt   $rmgt   $rmgt   $rmgt   $rmgt
-#client.sticky_unfocused $rcyn   $rcyn   $rcyn   $rcyn   $rcyn
 
 ################################################################################
 # Bindings
@@ -82,6 +78,11 @@ include $HOME/.dotfiles/.config/sway/bindings
 # Allow movement of floating windows with Left Click+Drag
 floating_modifier $mod
 
+# Force focus to follow any mouse movement, not just entering a new window.
+# This resolves a wierd behaviour where focus does not update if the cursor
+# moves to a new window via an overlay (like SwayNC)
+focus_follows_mouse always
+
 # X window 'activation' should just make a window 'urgent' instead of 'focused'
 focus_on_window_activation urgent
 
@@ -91,6 +92,9 @@ include $HOME/.dotfiles/.config/sway/behaviours
 ################################################################################
 # Start-up Applications
 ################################################################################
+
+# Import Fedora defaults (including portals, etc.)
+include $(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf")
 
 # Configure XDG desktop portal
 exec systemctl --user import-environment \

@@ -11,10 +11,14 @@ assign [app_id="Alacritty-grave"] grave
 assign [app_id="chrome-papillon.john.me.tz__-Default"] 0
 
 # 1 - Chat
-assign [app_id="com.mattermost.Desktop"] 1
-for_window [app_id="Mattermost"] layout tabbed
+assign [app_id="com.rtosta.zapzap"] 1
+for_window [app_id="com.rtosta.zapzap"] layout tabbed
+assign [app_id="org.signal.Signal"] 1
+for_window [app_id="org.signal.Signal"] layout tabbed
+#assign [app_id="com.mattermost.Desktop"] 1
+#for_window [app_id="Mattermost"] layout tabbed
 assign [class="discord"] 1
-for_window [class="Mattermost"] layout tabbed
+for_window [class="discord"] layout tabbed
 
 # 2 - Mail - Thunderbird seems to change the way it identifies with every update!
 assign [app_id="org.mozilla.thunderbird"] 2
@@ -70,7 +74,7 @@ for_window [title="todotxt-machine"] floating enable, resize set height 600px, r
 for_window [class="Gvim"] floating enable
 
 # Float pulseaudio controls as sidebar
-for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set width 800px, resize set height 100ppt, resize grow up 30px, move position -15px -15px
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set width 1200px, resize set height 800px, resize grow up 30px
 
 # Network manager does not tile well
 for_window [app_id="nm-connection-editor"] floating enable

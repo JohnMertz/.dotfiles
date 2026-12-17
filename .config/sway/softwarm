@@ -9,7 +9,6 @@ set $bright_bg #f3f3ea
 
 # Regular Colors
 
-set $default #53534a
 set $red #936a6a
 set $green #6a936a
 set $yellow #93936a
@@ -20,7 +19,6 @@ set $white #d3d3ca
 
 # Bright Colors
 
-set $bright_default #13130a
 set $bright_red #b38a8a
 set $bright_green #8ab38a
 set $bright_yellow #b3b38a
