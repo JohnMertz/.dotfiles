@@ -9,7 +9,7 @@ export YDOTOOL_SOCKET="/tmp/.ydotool_socket"
 # GUI themes
 export GTK_THEME="SoftWarm"
 export ICON_THEME="Gruvbox"
-export CURSOR_THEME="FlatbedCursors-White"
+export CURSOR_THEME="Hackneyed"
 export PROFILE_NAME="Oled"
 export QT_QPA_PLATFORMTHEME="qt5ct"
 export QT_QPA_PLATFORM="wayland-egl;wayland;xcb"

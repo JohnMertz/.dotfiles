@@ -10,7 +10,13 @@
 exec gsettings set org.gnome.desktop.interface gtk-theme 'SoftWarm' &
 
 # X11 Cursor theme
-exec gsettings set org.gnome.desktop.interface cursor-theme 'FlatbedCursors-Orange' &
+exec gsettings set org.gnome.desktop.interface cursor-theme 'Hackneyed' &
+
+# Desktop icon theme
+exec gsettings set org.gnome.desktop.interface icon-theme 'Gruvbox' &
+
+# Default font
+exec gsettings set org.gnome.desktop.interface font-name 'Hack Nerd Font' &
 
 ################################################################################
 # Background utilities

@@ -27,7 +27,7 @@ input * repeat_rate 30
 # Appearance
 ################################################################################
 
-seat seat0 xcursor_theme FlatbedCursors-White
+seat * xcursor_theme Hackneyed 36
 
 # modest gaps
 gaps inner 5
@@ -44,7 +44,7 @@ font Hack Bold 11
 # Start Waybar with IPC functionality (requires waybar>=0.9.9, wlroots>=0.15)
 bar bar-1 {
     swaybar_command waybar -c $HOME/.config/waybar/config
-    #icon_theme Gruvbox
+    icon_theme Gruvbox
     #mode hide
 }
 
