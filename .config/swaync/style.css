@@ -2,282 +2,266 @@
 
 * {
   font-family: "Hack Nerd Font";
-}
-
-/* Notifications in popout sidebar */
-
-.notification-row {
-  transition: all 200ms ease;
-  outline: none;
-  margin: 0px;
-}
-
-.control-center .notification-row:focus,
-.control-center .notification-row:hover {
-}
-
-.notification-row:focus .notification,
-.notification-row:hover .notification {
-  border-radius: 0px;
-  background: @red;
-}
-
-.control-center .notification {
+  color: @fg;
+  text-shadow: none;
   box-shadow: none;
 }
 
-.control-center .notification-row {
-  opacity: 1;
-  margin: -10px 0px;
+.control-center {
+  background: @bright_white;
+  color: @grey0;
+  border: solid 1px @grey0;
+  border-top: 0px;
+  border-right: 0px;
+  border-radius: 0px 0px 0px 15px;
+  margin-bottom: 4px;
+  padding-bottom: 0px;
+}
+
+.notification-background {
+  padding: 0px;
+  margin: 0px;
+}
+
+.notification {
+  background: @red;
+}
+.notification-row {
+  margin: 0px 0px 4px 0px;
+}
+.notification-row .image {
+  padding-right: 7px;
+}
+.notification-row .summary {
+  padding-bottom: 3px;
+}
+.notification-row .notification-content {
+  margin-left: 4px;
+}
+
+.control-center .notification-group:first-child {
+}
+
+.control-center .notification-row:last-child {
+  margin-top: 4px;
+}
+
+.notification-group .collapsed {
+  background: @blue;
+  margin-bottom: -5px;
+}
+
+/* Remove default shadows from nested contents */
+.notification *,
+.notification-content,
+.notification-default-action,
+.notification-action {
+  color: @grey0;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* Make titles and body text readable */
+.summary {
+  color: @grey0;
+  font-weight: bold;
+}
+
+.body {
+  color: @grey0;
+}
+
+.widget-menubar {
+  padding: 0px;
+  margin: 0px;
+  margin-top: 8px;
+}
+
+.widget-menubar-container {
+  margin: 0px;
+}
+
+.widget-menubar-container .text-button {
+  margin: 0px 5px 0px 0px;
+}
+
+.widget-menubar-container:last-child {
+  margin-left: 3px;
+}
+
+.widget-volume, .widget-backlight {
+  padding: 0px;
+  border-radius: 40px;
+  margin: 8px 0px -2px 10px;
+}
+
+.widget-volume slider, .widget-backlight slider {
+}
+
+.widget-volume label, .widget-backlight label {
+  border-radius: 30px;
+  padding: 5px 15px 5px 10px;
+  border: solid 1px @grey3;
+  margin: 0px -12px 0px 0px;
+}
+
+.widget-volume:hover, .widget-backlight:hover,
+.widget-volume:hover label, .widget-backlight:hover label {
+  border-color: @grey0;
+  background-color: @white;
+}
+
+/* Buttons, including notification actions and panel controls */
+button {
+  color: @grey0;
+  background: @bright_white;
+  border-radius: 30px;
+  padding: 5px 12px 5px 7px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button:hover {
+  color: @grey0;
+  background: @grey5;
+  border-color: @grey0;
+}
+
+/* DND and urgency: reserve color for meaning */
+.widget-dnd,
+.widget-dnd button:checked {
+  color: @grey0;
+  background: @bright_red;
+}
+
+.widget-dnd {
+  margin: 0px 10px;
+  padding: 0px;
+}
+
+.control-center-clear-all {
+  margin: 0px;
+  padding: 0px 10px;
+  border-color: @grey0;
+}
+
+.widget-dnd label {
+  padding-left: 260px;
+}
+
+.notification.critical,
+.notification-row.critical .notification {
+  background: @bright_red;
+  color: @grey0;
+}
+
+/* Keep common panel widgets on the same light, flat palette */
+.widget-title,
+.widget-label,
+.widget-notifications,
+.widget-mpris {
+  color: @grey0;
+  background: transparent;
   box-shadow: none;
 }
 
 .notification {
-  transition: all 200ms ease;
-  margin: 0px 5px 10px 5px;
-  padding: 0px;
-  border-radius: 0px;
-}
-
-.low {
-  background: @yellow;
-}
-
-.critical {
-  background: @red;
-}
-
-.notification-content {
-  border-radius: 0px;
-}
-
-.close-button {
-  background: @red;
-  color: @bright_fg;
-  text-shadow: none;
-  padding: 0px;
-  border-radius: 100%;
-  margin-top: 17px;
-  margin-right: 10px;
-  box-shadow: none;
-  border: none;
-  min-width: 24px;
-  min-height: 24px;
-}
-
-.close-button:hover {
-  box-shadow: none;
-  background: @bright_red;
-  transition: all 0.15s ease-in-out;
-  border: none;
-}
-
-.notification-default-action,
-.notification-action {
-  margin: 0px;
-  background: @bright_bg;
-  border: 1px solid @fg;
-  box-shadow: inset 2px 2px @bg, inset -2px -2px @bg;
-  color: @bright_fg;
-  border-radius: 0px;
-}
-
-.notification-default-action:hover,
-.notification-action:hover {
-  box-shadow: inset 2px 2px @bed, inset -2px -2px @red;
-  border: 1px solid @bright_red;
-}
-
-.notification-default-action.normal,
-.notification-action.normal {
-  color: @red;
-}
-
-.notification-default-action:hover,
-.notification-action:hover {
-}
-
-.notification-default-action {
-}
-
-/* When alternative actions are visible */
-.notification-default-action:not(:only-child) {
-}
-
-.notification-action {
-  border-top: none;
+  background: @bright_white;
+  border: solid 1px @grey0;
   border-right: none;
+  border-radius: 20px 0px 0px 20px;
+  color: @fg;
+  padding-right: 100px;
+  margin-right: -100px;
 }
 
-.notification-action:first-child {
-}
-
-.notification-action:last-child {
-}
-
-.image {}
-
-.body-image {
-  margin-top: 6px;
-  background-color: @bright_fg;
-}
-
-.summary {
-  font-family: "Anonymice Nerd Font";
-  font-size: 16px;
-  font-weight: bold;
-  background: transparent;
-  color: @bright_fg;
-  text-shadow: none;
-}
-
-.time {
-  font-size: 16px;
-  font-weight: bold;
-  background: transparent;
-  color: @bright_fg;
-  text-shadow: none;
-  margin-right: 18px;
-}
-
-.body {
-  font-size: 15px;
-  font-weight: normal;
-  background: transparent;
-  color: @bright_fg;
-  text-shadow: none;
-}
-
-/* The "Notifications" and "Do Not Disturb" text widget */
-.top-action-title {
-  color: @bright_fg;
-  text-shadow: none;
-}
-
-.control-center-clear-all {
-  color: @bright_fg;
-  text-shadow: none;
-  background: @red;
-  border: 1px solid @bright_fg;
+/* Wrappers: transparent, undecorated */
+.notification-row,
+.notification-background,
+.notification-group,
+.notification-group-header {
+  background: none;
+  border: none;
+  outline: none;
   box-shadow: none;
 }
 
-.control-center-clear-all:hover {
-  background: @red;
+.notification-group {
+  margin-right: -2px;
+}
+.notification-group button {
+  margin-right: 0px;
+  margin-top: 10px;
+  border: solid 1px @grey0;
 }
 
-.control-center-dnd {
-  background: @red;
-  border: 1px solid @bright_fg;
+.widget-notifications {
+  margin: 0px;
+  padding-right: 0px;
+}
+
+/* Clickable notification surface */
+.notification:hover,
+.notification-default-action:hover {
+  color: @grey0;
   box-shadow: none;
+  background: @white;
 }
 
-.control-center-dnd:checked {
+/* Group controls: compact buttons */
+.notification-group button,
+.notification-group-header button {
+  padding: 0px 0px 0px 1px;
+  border-radius: 20px;
+  margin-bottom: 5px;
+  margin-right: 5px;
+  min-height: 25px;
+  min-width: 25px;
+}
+
+/* DND: color only the enabled toggle */
+.widget-dnd {
+  background: transparent;
+}
+
+.widget-dnd switch {
+  border: solid 1px @grey1;
+  border-radius: 30px;
+  background-image: none;
+  background: transparent;
+}
+
+.widget-dnd slider {
+  border: solid 1px @grey0;
+}
+
+.widget-dnd switch:checked {
+  background: @grey3;
+}
+
+.widget-dnd switch:enabled {
   background: @green;
 }
 
-.control-center-dnd slider {
-  background: @red;
-}
-
-.control-center {
-  background: @bg;
-  background-clip: border-box;
-  border-radius: 0px;
-  padding: 4px;
-  color: @bright_fg;
-}
-
-.control-center-list {
-  background: transparent;
-}
-
-.floating-notifications {
-  font-family: "Anonymice Nerd Font";
-}
-
-/* Window behind control center and on all other monitors */
-.blank-window {
-  background: transparent;
-}
-
-/*** Widgets ***/
-
-/* Title widget */
-.widget-title {
-  font-size: 1.5rem;
-  color: @fg;
-}
-
-.widget-title>button {
-  font-size: initial;
-  color: @bright_fg;
-  text-shadow: none;
-  background: @bg;
-  box-shadow: none;
-}
-
-.widget-title>button:hover {
-  background: @bg;
-}
-
-/* Menubar widget */
-
-.menubar {
-  background: @red;
-  margin: 0px;
-  padding: 0px;
-}
-
-/* DND widget */
-.widget-dnd {
-  margin: 8px;
-  font-size: 1.1rem;
-}
-
-.widget-dnd>switch {
-  font-size: initial;
-  background: @_bright_bg;
-  border: 1px solid @fg;
-  border-radius: 100px;
-  box-shadow: none;
-}
-
-.widget-dnd>switch:checked {
-  background: @red;
-}
-
-.widget-dnd>switch slider {
-  background: @fg;
-  box-shadow: inset 1px 1px @bright_bg, inset -1px 1px @bright_bg, inset 1px -1px @bright_bg, inset -1px -1px @bright_bg;
-  border: 1px solid @bright_fg;
-}
-
-/* Label widget */
-.widget-label {
-  color: @fg;
-}
-
-.widget-label>label {
-  font-size: 1.1rem;
-}
-
-/* Mpris widget */
 .widget-mpris {
-  /* The parent to all players */
 }
 
 .widget-mpris-player {
-  margin: 8px;
+  margin: 0px;
   background: none;
   background-image: none;
   box-shadow: none;
-  border: 10px solid @green;
-  color: @bright_bg;
-  border-radius: 0px;
+  border: 1px solid @bg0;
+  color: @white;
 }
-.widget-mpris-player:paused {
-  border: 10px solid @red;
+
+.mpris-overlay {
+  background-image: none;
+  background: transparent;
+}
+
+.widget-mpris-player {
+  background-image: none;
 }
 
 .widget-mpris-title,
