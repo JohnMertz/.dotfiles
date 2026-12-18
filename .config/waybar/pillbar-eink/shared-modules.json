@@ -176,7 +176,8 @@
   "custom/pkg": {
     "interval": 360,
     "tooltip-format": "{tooltip}",
-    "on-click": "alacritty --config-file ~/.dotfiles/.config/alacritty/host.toml --class Alacritty-grave -e ${HOME}/scripts/waybar/waybar-pkg.sh upgrade",
+    "on-click": "${HOME}/scripts/waybar/waybar-pkg.sh update",
+    "on-click-right": "${HOME}/scripts/waybar/waybar-pkg.sh upgrade",
     "return-type": "json",
     "format": "{text}",
     "exec": "${HOME}/scripts/waybar/waybar-pkg.sh bar"
