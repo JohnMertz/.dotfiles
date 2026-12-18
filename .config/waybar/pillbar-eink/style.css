@@ -136,10 +136,11 @@ window#waybar.empty {
 
 /* General tray modules */
 
-#pulseaudio,
+#pulseaudio.sink,
+#pulseaudio.source,
 #mpris,
 #custom-disk,
-#battery,
+#custom-battery,
 #cpu,
 #memory,
 #temperature,
@@ -175,6 +176,30 @@ window#waybar.empty {
 }
 
 /* Tweaks for individual modules to normalize spacing or set highlights */
+
+
+#pulseaudio.sink.muted {
+  padding-right: 9px;
+  padding-left: 7px;
+  margin-right: -4px;
+}
+
+#pulseaudio.source.source-muted {
+  padding-right: 11px;
+  padding-left: 9px;
+}
+
+#custom-battery.discharging:hover {
+  padding-left: 4px;
+}
+
+#custom-battery.low {
+  background: @bright-yellow;
+}
+
+#custom-battery.critical {
+  background: @bright-red;
+}
 
 #custom-pomodoro,
 #custom-keyboard {
@@ -231,6 +256,11 @@ window#waybar.empty {
   margin-bottom: -4px;
   padding-left: 7px;
   padding-right: 6px;
+}
+
+#custom-pkg.needs-reboot {
+  font-size: 18px;
+  margin-bottom: 2px;
 }
 
 #tray {

@@ -48,10 +48,9 @@
       "transition-duration": 500,
       "transition-left-to-right": false
     },
-    "modules": [ "pulseaudio", "mpris" ]
+    "modules": [ "pulseaudio#sink", "mpris", "pulseaudio#source" ]
   },
-  "pulseaudio": {
-    "scroll-step": 1,
+  "pulseaudio#sink": {
     "format": "{icon} {volume}%",
     "format-bluetooth": "{icon} {volume}",
     "format-muted": "⨯",
@@ -64,8 +63,8 @@
       "car": "",
       "default": ["", ""]
     },
-    "on-scroll-up": "${HOME}/scripts/waybar/waybar-volume.sh up 5",
-    "on-scroll-down": "${HOME}/scripts/waybar/waybar-volume.sh down 5",
+    "on-scroll-up": "${HOME}/scripts/waybar/waybar-volume.sh sink-up 5",
+    "on-scroll-down": "${HOME}/scripts/waybar/waybar-volume.sh sink-down 5",
     "on-click": "${HOME}/scripts/waybar/waybar-audio.sh",
     "on-click-right": "${HOME}/scripts/waybar/waybar-volume.sh mute-sink"
   },
@@ -85,6 +84,16 @@
     "on-scroll-down": "${HOME}/scripts/waybar/waybar-volume.sh down 5",
     "on-click": "playerctl play-pause",
     "on-click-right": "${HOME}/scripts/audio/playerctl-wrapper.sh stop"
+  },
+  "pulseaudio#source": {
+    "format": "{format_source}",
+    "format-source": "󰍬 {volume}%",
+    "format-source-muted": "",
+    "target": "source",
+    "on-scroll-up": "${HOME}/scripts/waybar/waybar-volume.sh source-up 5",
+    "on-scroll-down": "${HOME}/scripts/waybar/waybar-volume.sh source-down 5",
+    "on-click": "${HOME}/scripts/waybar/waybar-audio.sh",
+    "on-click-right": "${HOME}/scripts/waybar/waybar-volume.sh mute-source"
   },
   "group/hardware": {
     "orientation": "horizontal",
