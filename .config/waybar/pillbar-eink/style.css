@@ -140,7 +140,7 @@ window#waybar.empty {
 #pulseaudio.source,
 #mpris,
 #custom-disk,
-#custom-battery,
+#battery,
 #cpu,
 #memory,
 #temperature,
@@ -167,6 +167,7 @@ window#waybar.empty {
 #hardware box:hover,
 #tools box:hover,
 #clock-wrapper box:hover,
+#battery:hover,
 #cpu:hover,
 #memory:hover,
 #temperature:hover,
@@ -189,16 +190,17 @@ window#waybar.empty {
   padding-left: 9px;
 }
 
-#custom-battery.discharging:hover {
-  padding-left: 4px;
+#battery.charging {
+  margin-top: 2px;
+  margin-bottom: -2px;
 }
 
-#custom-battery.low {
-  background: @bright-yellow;
+#battery.warning {
+  background-color: @bright-yellow;
 }
 
-#custom-battery.critical {
-  background: @bright-red;
+#battery.critical {
+  background-color: @bright-red;
 }
 
 #custom-pomodoro,

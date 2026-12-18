@@ -101,15 +101,27 @@
       "transition-duration": 500,
       "transition-left-to-right": false
     },
-    "modules": [ "custom/battery", "cpu", "memory", "custom/disk", "temperature", "backlight" ]
+    "modules": [ "battery", "cpu", "memory", "custom/disk", "temperature", "backlight" ]
   },
-  "custom/battery": {
-    "format": "{}",
-    "return-type": "json",
-    "exec": "${HOME}/scripts/waybar/waybar-battery.sh bar",
-    "exec-if": "which acpi 2>/dev/null; [[ $? == 0 ]] && [[ \"$(acpi -b)\" != \"No support for device type: power_supply\" ]]",
-    "interval": 10,
-    "on-click": "${HOME}/scripts/waybar/waybar-battery.sh notify"
+  "battery": {
+    "interval": 60,
+    "states": {
+      "warning": 10,
+      "critical": 5
+    },
+    "events": {
+      "on-discharging-warning": "CAPACITY=$(cat /sys/class/power_supply/BAT0/capacity) && notify-send --urgency=normal --icon=${HOME}/.local/share/icons/Gruvbox/Gruvbox-Plus-Light/status/symbolic/battery-level-10-symbolic.svg 'Low Battery' \"${CAPACITY}% $(acpi -r | cut -d: -f3-)\"",
+      "on-discharging-critical": "CAPACITY=$(cat /sys/class/power_supply/BAT0/capacity) && notify-send --urgency=critical -w --icon=${HOME}/.local/share/icons/Gruvbox/Gruvbox-Plus-Light/status/symbolic/battery-level-0-symbolic.svg 'Critical Battery' \"${CAPACITY}% $(acpi -r | cut -d: -f3-)\"",
+      "on-charging-100": "CAPACITY=$(cat /sys/class/power_supply/BAT0/capacity) && notify-send --urgency=normal --icon=${HOME}/.local/share/icons/Gruvbox/Gruvbox-Plus-Light/status/symbolic/battery-level-100-symbolic.svg 'Battery Full' ${CAPACITY}%",
+      "on-charging": "CAPACITY=$(cat /sys/class/power_supply/BAT0/capacity) && TENS=${CAPACITY}; TENS=((TENS/10)); [[ 'TENS' -lt 10 ]] && TENS=((TENS+1)); notify-send --urgency=normal -t 2 --icon=${HOME}/.local/share/icons/Gruvbox/Gruvbox-Plus-Light/status/symbolic/battery-level-${TENS}0-charging-symbolic.svg 'Battery Charging' ${CAPACITY}%",
+      "on-discharging": "CAPACITY=$(cat /sys/class/power_supply/BAT0/capacity) && TENS=${CAPACITY}; TENS=((TENS/10)); [[ 'TENS' -lt 10 ]] && TENS=((TENS+1)); notify-send --urgency=normal -t 2 --icon=${HOME}/.local/share/icons/Gruvbox/Gruvbox-Plus-Light/status/symbolic/battery-level-${TENS}0-charging-symbolic.svg 'Battery Discharging' ${CAPACITY}%"
+    },
+    "format": "{icon}{capacity}%",
+    "format-icons": {
+      "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+      "charging": ["🗲"]
+    },
+    "max-length": 25
   },
   "cpu": {
     "format": " {usage}%",
